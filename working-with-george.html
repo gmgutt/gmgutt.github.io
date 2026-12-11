@@ -6,76 +6,122 @@
 <title>Working with George Gutt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700;800&family=Onest:wght@400;500;600;700&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f8fa;
-    --card: #ffffff;
-    --ink: #243b51;
-    --blue: #4a8fd8;
-    --muted: #5b6875;
-    --rule: #e8edf2;
-    --chip-ink: #4b5866;
-    --tag-blue-bg: #e8f1fb;
-    --tag-blue-ink: #2f6fb6;
-    --tag-green-bg: #e6f4ee;
-    --tag-green-ink: #2e7a62;
+    --color-accessible-blue: rgb(0, 119, 193);
+    --color-background: rgb(249, 250, 251);
+    --color-black-16-percent: rgb(0, 0, 0, .16);
+    --color-black-75-percent: rgb(0, 0, 0, .75);
+    --color-black-90-percent: rgb(0, 0, 0, .9);
+    --color-black: rgb(0, 0, 0);
+    --color-blue: rgb(43, 145, 217);
+    --color-body-text-6-percent: rgb(55, 73, 82, .06);
+    --color-body-text: rgb(55, 73, 82);
+    --color-border: rgb(225, 228, 229);
+    --color-brewing-background-brews: rgb(255, 255, 255, .8);
+    --color-brewing-text-heading: rgb(57, 52, 52, 1);
+    --color-brewing-text-secondary: rgb(143, 105, 30, 1);
+    --color-chip-background-blue: rgb(240, 250, 255);
+    --color-chip-background-green: rgb(242, 247, 233);
+    --color-chip-background-purple: rgb(244, 235, 250);
+    --color-chip-background-teal: rgb(237, 247, 249);
+    --color-chip-background: rgb(247, 247, 247);
+    --color-chip-text-green: rgb(86, 124, 0);
+    --color-chip-text-teal: rgb(0, 124, 141);
+    --color-dark-grey: rgb(225, 228, 229);
+    --color-error: rgb(228, 2, 0, 1);
+    --color-error-light: rgb(255, 172, 172, 1);
+    --color-form-text: rgb(50, 51, 52, 1);
+    --color-green: rgb(103, 163, 0);
+    --color-grey-stroke: rgb(225, 228, 229);
+    --color-grey: rgb(249, 250, 251);
+    --color-icon-button-fill: rgb(102, 116, 122);
+    --color-lavender: rgb(238, 238, 255);
+    --color-light-blue: rgb(227, 245, 255);
+    --color-medium-blue: rgb(161, 220, 252);
+    --color-nav-background: rgb(249, 250, 251, .88);
+    --color-nav-background-dark: rgb(55, 73, 82, .9);
+    --color-navy-32-percent: rgb(36, 68, 89, .32);
+    --color-navy: rgb(36, 68, 89);
+    --color-off-black: rgb(14, 27, 36);
+    --color-pill-background: rgb(239, 240, 241);
+    --color-scrim: rgb(14, 27, 36, .08);
+    --color-secondary-text: rgb(102, 116, 122);
+    --color-secondary-text-40: rgb(102, 116, 122, .4);
+    --color-tertiary-background: rgb(236, 239, 247);
+    --color-white-04: rgb(255, 255, 255, .04);
+    --color-white-10: rgb(255, 255, 255, .1);
+    --color-white-60: rgb(255, 255, 255, .6);
+    --color-white: rgb(255, 255, 255);
+    --color-industry-background: rgb(237, 250, 251);
+    --color-industry-accent-text: rgb(15, 136, 153);
+    --color-marketing-accent-text: rgb(93, 45, 127);
+    --color-marketing-background: rgb(250, 245, 253);
+    --color-modality-accent-text: rgb(90, 143, 0);
+    --color-modality-background: rgb(244, 249, 236);
+    --color-specialization-accent-text: var(--color-accessible-blue);
+    --color-specialization-background: rgb(237, 249, 255);
+    --content-max-width: 80rem;
+    --text-content-max-width: 60rem;
+    --video-max-width: 120rem;
+    --z-index-base: 0;
+    --z-index-homepage-mesh-image: -1;
+    --z-index-ged-background-image: 1;
+    --z-index-case-study-hero-image: 1;
+    --z-index-case-study-hero-content: 2;
+    --z-index-content-card: 1;
+    --z-index-content-tile: 1;
+    --z-index-contact-section: 1;
+    --z-index-input-label: 1;
+    --z-index-perks-left-hero-image: 2;
+    --z-index-perks-right-hero-image: -1;
+    --z-index-select-options: 2;
+    --z-index-slant-overlay: 1;
+    --z-index-sticky-nav: 2;
+    --z-index-nav: 3;
+    --z-index-skip-nav: 4;
+    --z-index-tooltip: 2;
+    --z-index-cookie-modal: 4;
+    --z-index-cookie-banner: 3;
+    --z-index-scrollable-content: 2;
+    --z-index-reel-overlay: 1;
+    --z-index-reel-button: 2;
+    --z-index-text-only-section: 1;
+    --z-index-tab-panel: 1;
+    --color-text-primary: var(--color-body-text);
+    --color-text-secondary: var(--color-secondary-text);
+    --color-text-tertiary: rgb(102, 116, 122, .6);
+    --color-background-secondary: rgb(239, 240, 241);
+    --color-hover: rgb(245, 245, 245);
+    --color-primary: var(--color-accessible-blue);
+    --color-error-background: rgb(254, 242, 242);
+    --color-selection-highlight: rgb(0, 119, 193, .05);
+    --color-surface-elevated: var(--color-white);
+    --transition-timing: .3s cubic-bezier(.4, 0, .2, 1);
     color-scheme: light;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #101b26;
-      --card: #182634;
-      --ink: #e6edf4;
-      --blue: #7db3ec;
-      --muted: #a3b1bf;
-      --rule: #263646;
-      --chip-ink: #c3cfdb;
-      --tag-blue-bg: #1f3650;
-      --tag-blue-ink: #9cc6f2;
-      --tag-green-bg: #1b3a32;
-      --tag-green-ink: #8fd3b9;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #101b26;
-    --card: #182634;
-    --ink: #e6edf4;
-    --blue: #7db3ec;
-    --muted: #a3b1bf;
-    --rule: #263646;
-    --chip-ink: #c3cfdb;
-    --tag-blue-bg: #1f3650;
-    --tag-blue-ink: #9cc6f2;
-    --tag-green-bg: #1b3a32;
-    --tag-green-ink: #8fd3b9;
-    color-scheme: dark;
-  }
   *, *::before, *::after { box-sizing: inherit; }
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
     font-size: 1rem;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    font-weight: 300;
   }
   .page {
-    max-width: 76rem;
+    max-width: var(--content-max-width);
     margin: 0 auto;
     padding: 3rem 1.5rem 3rem;
   }
   h1, h2 {
-    font-family: "Fraunces", Georgia, "Times New Roman", serif;
-    font-variation-settings: "SOFT" 0, "WONK" 0;
-    font-weight: 800;
-    letter-spacing: -0.035em;
+    font-family: "Roboto Serif", Georgia, "Times New Roman", serif;
+    font-weight: 700;
     margin: 0;
   }
   h3, h4 { margin: 0; font-weight: 700; }
@@ -86,7 +132,7 @@
     font-size: clamp(2.6rem, 7vw, 5rem);
     line-height: 1.02;
   }
-  h1 .first { display: block; color: var(--blue); }
+  h1 .first { display: block; color: var(--color-primary); }
   .chips {
     list-style: none;
     margin: 1.75rem auto 0;
@@ -98,8 +144,8 @@
     max-width: 60rem;
   }
   .chips li {
-    background: var(--card);
-    color: var(--chip-ink);
+    background: var(--color-surface-elevated);
+    color: var(--color-text-primary);
     font-weight: 500;
     font-size: 0.82rem;
     padding: 0.35rem 0.85rem;
@@ -124,7 +170,7 @@
     .grid.two { grid-template-columns: repeat(2, 1fr); }
   }
   .card {
-    background: var(--card);
+    background: var(--color-surface-elevated);
     border-radius: 24px;
     padding: 2rem 1.75rem;
   }
@@ -136,32 +182,31 @@
     text-transform: uppercase;
     padding: 0.35rem 0.75rem;
     border-radius: 999px;
-    background: var(--tag-blue-bg);
-    color: var(--tag-blue-ink);
+    background: var(--color-chip-background-blue);
+    color: var(--color-primary);
     margin-bottom: 1rem;
   }
-  .tag.green { background: var(--tag-green-bg); color: var(--tag-green-ink); }
+  .tag.green { background: var(--color-chip-background-green); color: var(--color-chip-text-green); }
   .card h3 {
     font-size: 1.4rem;
     line-height: 1.25;
-    letter-spacing: -0.01em;
     margin-bottom: 0.75rem;
   }
-  .card > p { margin: 0; color: var(--muted); }
+  .card > p { margin: 0; color: var(--color-text-secondary); }
   ul.points { list-style: none; margin: 0; padding: 0; }
   ul.points li {
     padding: 0.9rem 0;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--color-border);
   }
   ul.points li:first-child { border-top: 0; padding-top: 0.25rem; }
   ul.points h4 { font-size: 1.02rem; margin-bottom: 0.2rem; }
-  ul.points p { margin: 0; color: var(--muted); }
+  ul.points p { margin: 0; color: var(--color-text-secondary); }
 
   footer {
     margin-top: 4rem;
     text-align: center;
     font-size: 0.85rem;
-    color: var(--muted);
+    color: var(--color-text-secondary);
   }
 </style>
 </head>
