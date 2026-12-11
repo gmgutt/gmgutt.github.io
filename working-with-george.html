@@ -26,9 +26,9 @@
   --md-sys-color-on-error: rgb(255 255 255);
   --md-sys-color-error-container: rgb(255 218 214);
   --md-sys-color-on-error-container: rgb(147 0 10);
-  --md-sys-color-background: rgb(248 251 241);
+  --md-sys-color-background: rgb(249 251 247);
   --md-sys-color-on-background: rgb(25 29 23);
-  --md-sys-color-surface: rgb(248 251 241);
+  --md-sys-color-surface: rgb(249 251 247);
   --md-sys-color-on-surface: rgb(25 29 23);
   --md-sys-color-surface-variant: rgb(223 228 215);
   --md-sys-color-on-surface-variant: rgb(67 72 63);
@@ -52,12 +52,39 @@
   --md-sys-color-tertiary-fixed-dim: rgb(160 207 210);
   --md-sys-color-on-tertiary-fixed-variant: rgb(30 77 80);
   --md-sys-color-surface-dim: rgb(216 219 210);
-  --md-sys-color-surface-bright: rgb(248 251 241);
+  --md-sys-color-surface-bright: rgb(249 251 247);
   --md-sys-color-surface-container-lowest: rgb(255 255 255);
   --md-sys-color-surface-container-low: rgb(242 245 235);
   --md-sys-color-surface-container: rgb(236 239 229);
   --md-sys-color-surface-container-high: rgb(230 233 224);
   --md-sys-color-surface-container-highest: rgb(225 228 218);
+  --md-ref-typeface-brand: "Roboto Serif", Georgia, "Times New Roman", serif;
+  --md-ref-typeface-plain: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --md-sys-typescale-display-large-size: 3.5625rem;
+  --md-sys-typescale-display-large-line-height: 4rem;
+  --md-sys-typescale-display-large-tracking: -0.015625rem;
+  --md-sys-typescale-display-medium-size: 2.8125rem;
+  --md-sys-typescale-display-medium-line-height: 3.25rem;
+  --md-sys-typescale-display-small-size: 2.25rem;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+  --md-sys-typescale-headline-large-size: 2rem;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-small-size: 1.5rem;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+  --md-sys-typescale-title-medium-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-medium-tracking: 0.009375rem;
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-large-tracking: 0.03125rem;
+  --md-sys-typescale-label-large-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-large-tracking: 0.00625rem;
+  --md-sys-typescale-label-medium-size: 0.75rem;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-medium-tracking: 0.03125rem;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
     --content-max-width: 80rem;
     --text-content-max-width: 60rem;
     --video-max-width: 120rem;
@@ -72,8 +99,10 @@
     margin: 0;
     background: var(--md-sys-color-background);
     color: var(--md-sys-color-on-background);
-    font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
-    font-size: 1rem;
+    font-family: var(--md-ref-typeface-plain);
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
     font-weight: 300;
   }
   .page {
@@ -81,18 +110,24 @@
     margin: 0 auto;
     padding: 3rem 1.5rem 3rem;
   }
-  h1, h2 {
-    font-family: "Roboto Serif", Georgia, "Times New Roman", serif;
+  h1, h2, h3, h4 {
+    font-family: var(--md-ref-typeface-brand);
     font-weight: 700;
     margin: 0;
   }
-  h3, h4 { margin: 0; font-weight: 700; }
 
   /* Hero */
   header { text-align: center; }
   h1 {
-    font-size: clamp(2.6rem, 7vw, 5rem);
-    line-height: 1.02;
+    font-size: var(--md-sys-typescale-display-medium-size);
+    line-height: var(--md-sys-typescale-display-medium-line-height);
+  }
+  @media (min-width: 840px) {
+    h1 {
+      font-size: var(--md-sys-typescale-display-large-size);
+      line-height: var(--md-sys-typescale-display-large-line-height);
+      letter-spacing: var(--md-sys-typescale-display-large-tracking);
+    }
   }
   h1 .first { display: block; color: var(--md-sys-color-tertiary); }
   .chips {
@@ -106,21 +141,29 @@
     max-width: 60rem;
   }
   .chips li {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
     font-weight: 500;
-    font-size: 0.82rem;
-    padding: 0.35rem 0.85rem;
-    border-radius: 999px;
+    padding: 0.375rem 1rem;
+    border-radius: var(--md-sys-shape-corner-small);
   }
 
   /* Sections */
   .group { margin-top: 5.5rem; }
   header + .group { margin-top: 3rem; }
   .group > h2 {
-    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-    line-height: 1.05;
+    font-size: var(--md-sys-typescale-headline-large-size);
+    line-height: var(--md-sys-typescale-headline-large-line-height);
     margin-bottom: 1.75rem;
+  }
+  @media (min-width: 840px) {
+    .group > h2 {
+      font-size: var(--md-sys-typescale-display-small-size);
+      line-height: var(--md-sys-typescale-display-small-line-height);
+    }
   }
   .grid {
     display: grid;
@@ -133,19 +176,19 @@
   }
   .card {
     background: var(--md-sys-color-surface-container-lowest);
-    border-radius: 24px;
+    border-radius: var(--md-sys-shape-corner-medium);
     padding: 2rem 1.75rem;
   }
   .tag {
     display: inline-block;
-    font-size: 0.68rem;
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
     font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
     margin-bottom: 1rem;
   }
   .tag.green {
@@ -153,8 +196,8 @@
     color: var(--md-sys-color-on-tertiary-container);
   }
   .card h3 {
-    font-size: 1.4rem;
-    line-height: 1.25;
+    font-size: var(--md-sys-typescale-headline-small-size);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
     margin-bottom: 0.75rem;
   }
   .card > p { margin: 0; color: var(--md-sys-color-on-surface-variant); }
@@ -164,7 +207,13 @@
     border-top: 1px solid var(--md-sys-color-outline-variant);
   }
   ul.points li:first-child { border-top: 0; padding-top: 0.25rem; }
-  ul.points h4 { font-size: 1.02rem; margin-bottom: 0.2rem; }
+  ul.points h4 {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
   ul.points p { margin: 0; color: var(--md-sys-color-on-surface-variant); }
 
   footer {
@@ -189,7 +238,7 @@
   </header>
 
   <section class="group" aria-labelledby="work-with">
-    <h2 id="work-with">How to work with me.</h2>
+    <h2 id="work-with">How to work with me</h2>
     <div class="grid three">
       <article class="card">
         <span class="tag">Working together</span>
@@ -210,7 +259,7 @@
   </section>
 
   <section class="group" aria-labelledby="drives">
-    <h2 id="drives">What drives me.</h2>
+    <h2 id="drives">What drives me</h2>
     <div class="grid three">
       <article class="card">
         <span class="tag">Motivation</span>
@@ -270,7 +319,7 @@
   </section>
 
   <section class="group" aria-labelledby="friction">
-    <h2 id="friction">Where friction shows up.</h2>
+    <h2 id="friction">Where friction shows up</h2>
     <div class="grid two">
       <article class="card">
         <span class="tag green">Struggles</span>
@@ -312,7 +361,7 @@
   </section>
 
   <section class="group" aria-labelledby="procedural">
-    <h2 id="procedural">Procedural miscellany.</h2>
+    <h2 id="procedural">Procedural miscellany</h2>
     <div class="grid two">
       <article class="card">
         <span class="tag">Scheduling</span>
